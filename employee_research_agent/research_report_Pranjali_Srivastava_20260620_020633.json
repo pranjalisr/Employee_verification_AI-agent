@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "employee_name": "Pranjali Srivastava",
+  "additional_info": "pranjalisr GitHub LinkedIn Remote  open source webpack Mozilla India",
+  "report": "**Employment Research Report**\n\n**Candidate Name:** Pranjali Srivastava\n\n**Research Summary**\nThis report summarizes publicly available signals for Pranjali Srivastava based on the provided data. The candidate’s additional information includes references to GitHub, LinkedIn, remote work, open source, webpack, Mozilla, and India. The research used a Google Search via SerpAPI and guidance for manual profile checks. No specific company name was provided for direct verification. No employment history has been confirmed through official channels.\n\n**Public Information Signals**\n- **Google Search (via SerpAPI):** The search query returned zero results. No public web pages, profiles, or mentions were found through this tool.\n- **LinkedIn / GitHub:** The tool indicates that manual checks are required. No automated data was retrieved. The candidate’s additional info suggests they may have profiles under the username “pranjalisr” on GitHub and LinkedIn, but this has not been verified.\n- **Open Source / Webpack / Mozilla:** These keywords appear in the candidate’s additional info but are not linked to any verified employment or contribution records in the gathered data.\n\n**Employment Verification Status**\n- **Verified Employment:** None. No company name was provided, and no official employment records were accessed.\n- **Unverified Signals:** The candidate may have worked with or contributed to open source projects (e.g., webpack, Mozilla) or held a remote role, but this is based solely on unconfirmed keywords.\n- **Manual Check Required:** LinkedIn and GitHub profiles need to be manually reviewed to compare roles, dates, and education with any resume provided.\n\n**Gaps / Missing Information**\n- No specific company name was provided for direct verification.\n- No resume or employment history was included in the gathered data.\n- No public search results were found for the candidate’s name.\n- No confirmation of the candidate’s location (India) or remote work status.\n\n**Risk Notes**\n- **No verified employment history:** The candidate’s background is entirely unverified at this stage.\n- **Zero public search results:** This may indicate limited online presence, a common name, or privacy settings. It does not imply inaccuracy but requires further manual checks.\n- **Reliance on unconfirmed keywords:** Terms like “Mozilla” and “webpack” may be aspirational or unrelated to actual employment.\n\n**Recommended Next Steps**\n1. **Request a resume** from the candidate with detailed employment history, including company names, dates, and roles.\n2. **Manually check LinkedIn** for a profile under “pranjalisr” or “Pranjali Srivastava” to compare roles and dates.\n3. **Manually check GitHub** for the username “pranjalisr” to review open source contributions (e.g., to webpack or Mozilla projects).\n4. **Obtain candidate consent** for formal employment verification (e.g., contacting previous employers, using a background check service).\n5. **Clarify the company name** if the candidate claims employment with a specific organization (e.g., Mozilla) to enable direct verification.\n\n**Final Recruiter-Friendly Summary**\nPranjali Srivastava’s employment background is currently unverified. Public web searches returned no results, and no company name was provided for direct checks. The candidate’s additional info suggests possible involvement with open source projects (webpack, Mozilla) and remote work, but these are unconfirmed signals. To proceed, request a resume, manually review LinkedIn and GitHub profiles, and obtain consent for formal verification. No hiring decision should be based solely on this report.",
+  "raw_gathered_data": {
+    "employee_name": "Pranjali Srivastava",
+    "additional_info": "pranjalisr GitHub LinkedIn Remote  open source webpack Mozilla India",
+    "web_search_result": {
+      "status": "success",
+      "tool": "serpapi_google_search",
+      "query": "\"Pranjali Srivastava\" pranjalisr GitHub LinkedIn Remote  open source webpack Mozilla India LinkedIn GitHub company employment",
+      "results_count": 0,
+      "results": []
+    },
+    "linkedin_search_result": {
+      "status": "success",
+      "tool": "linkedin_search",
+      "name": "Pranjali Srivastava",
+      "location": "pranjalisr GitHub LinkedIn Remote  open source webpack Mozilla India",
+      "data": {
+        "message": "Manually check public professional profiles for Pranjali Srivastava in pranjalisr GitHub LinkedIn Remote  open source webpack Mozilla India. Compare profile roles, company names, dates, and education with the resume."
+      },
+      "verification_steps": [
+        "Search the candidate name on LinkedIn or other public professional sites.",
+        "Check whether the profile photo/name/location match the candidate.",
+        "Compare company names and dates with the resume.",
+        "Look for endorsements, activity, recommendations, or mutual connections.",
+        "Do not rely only on LinkedIn for final verification."
+      ],
+      "note": "LinkedIn data should be handled ethically. Do not scrape private data. Use only public information or official API access where allowed."
+    },
+    "company_verification_result": {
+      "status": "not_run",
+      "tool": "company_verification",
+      "reason": "No specific company name was provided.",
+      "suggestion": "Provide company name in additional info to verify it more directly."
+    }
+  },
+  "generated_at": "2026-06-20T02:06:33.336960"
+}

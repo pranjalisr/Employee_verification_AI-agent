@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "employee_name": "Pranjali Srivastava",
+  "additional_info": "GitHub LinkedIn software developer India",
+  "report": "**Employment Research Report**\n\n**Candidate Name:** Pranjali Srivastava\n**Additional Information Provided:** GitHub, LinkedIn, Software Developer, India\n**Report Generated:** 2026-06-20\n\n---\n\n### Research Summary\nThe search for \"Pranjali Srivastava\" returned multiple public LinkedIn profiles for individuals with the same name in India. The gathered data consists entirely of public web signals (Google Search via SerpAPI) and does not include access to private employment databases or official HR records. No specific company name was provided for direct verification, and no GitHub profile was explicitly confirmed in the search results.\n\n---\n\n### Public Information Signals\nThe following signals were found via public web search (SerpAPI). **These are not verified employment records.**\n\n| Source | Profile Snippet | Potential Role / Company | Status |\n| :--- | :--- | :--- | :--- |\n| LinkedIn (in.linkedin.com/in/pranjali-srvstv) | \"final-year Computer Science Engineering undergraduate at VIT Bhopal University\" | Student / Developer | Unverified Signal |\n| LinkedIn (in.linkedin.com/in/pranjali-sr25) | \"Building Production-Ready AI Agents... Full-Stack AI Engineer\" | AI Engineer | Unverified Signal |\n| LinkedIn (in.linkedin.com/in/pranjali-srivastava-a00309197) | \"Engineering @ Morgan Stanley\" | Morgan Stanley | Unverified Signal |\n| LinkedIn (in.linkedin.com/in/pranjalisrivastava48) | \"Intern @Skyhigh Security... Full-Stack Java Developer\" | Skyhigh Security (Intern) | Unverified Signal |\n| LinkedIn (in.linkedin.com/in/pranjali-srivastava-001a7a47) | \"Software Engineer III @ JPMorganChase & Co.\" | JPMorganChase | Unverified Signal |\n\n**Key Observation:** There are at least five distinct LinkedIn profiles for \"Pranjali Srivastava\" in India, each showing different employers (Morgan Stanley, JPMorganChase, Skyhigh Security) or student status. It is unclear which profile (if any) belongs to the specific candidate you are researching.\n\n---\n\n### Employment Verification Status\n- **Status:** **Not Verified**\n- **Reason:** No specific company name was provided in the request. The search results show multiple individuals with the same name, making it impossible to confirm which employment history is accurate for your candidate.\n- **Tool Limitation:** The Google Search tool (SerpAPI) only returns public web signals. It does not access private HR databases or perform official employment verification.\n\n---\n\n### Gaps / Missing Information\n1.  **Specific Company Name:** The candidate's current or past employer was not provided. This is required to narrow down the search to the correct individual.\n2.  **Candidate Uniqueness:** The name \"Pranjali Srivastava\" is common, leading to multiple conflicting profiles.\n3.  **GitHub Profile:** The search did not return a specific GitHub profile URL. The provided \"GitHub\" keyword was not enough to locate a unique account.\n4.  **Resume or Application Data:** No resume, job title, or employment dates were provided for comparison against the public profiles.\n\n---\n\n### Risk Notes\n- **High Risk of Confusion:** Due to the multiple profiles found, there is a significant risk of verifying the wrong person's employment history.\n- **No Official Verification:** All findings are based on public LinkedIn snippets, which are self-reported and not validated by employers.\n- **Incomplete Data:** Without a company name or a direct link to the candidate's specific profile, this research cannot confirm any employment.\n\n---\n\n### Recommended Next Steps\n1.  **Request a Specific Company Name:** Ask the candidate to provide the name of the company (or companies) they claim to have worked for.\n2.  **Request Direct Profile Links:** Ask the candidate to provide the exact URLs to their LinkedIn and GitHub profiles.\n3.  **Compare with Resume:** Once you have the candidate's resume, compare the company names, job titles, and dates against the public profiles found.\n4.  **Manual Profile Review:** Manually review the candidate's provided LinkedIn profile to check for consistency, endorsements, and activity.\n5.  **Initiate Official Verification:** Use a background check service or contact the HR departments of the listed companies directly for official employment verification.\n\n---\n\n### Final Recruiter-Friendly Summary\n**We were unable to verify any employment for Pranjali Srivastava.** The public search found multiple individuals with this name, each listing different employers (Morgan Stanley, JPMorganChase, Skyhigh Security, etc.). To proceed, please ask the candidate for their specific company name and direct LinkedIn/GitHub profile links. This will allow us to confirm which profile is theirs and begin the verification process.",
+  "raw_gathered_data": {
+    "employee_name": "Pranjali Srivastava",
+    "additional_info": "GitHub LinkedIn software developer India",
+    "web_search_result": {
+      "status": "success",
+      "tool": "serpapi_google_search",
+      "query": "\"Pranjali Srivastava\" GitHub LinkedIn software developer India LinkedIn GitHub company employment",
+      "results_count": 5,
+      "results": [
+        {
+          "title": "Pranjali Srivastava - Developer | Designer | Analyst | VITB' 26",
+          "link": "https://in.linkedin.com/in/pranjali-srvstv",
+          "source": "LinkedIn · Pranjali Srivastava",
+          "snippet": "Hi, I'm Pranjali Srivastava - a final-year Computer Science Engineering undergraduate at VIT Bhopal University with a passion for development and design.",
+          "date": null
+        },
+        {
+          "title": "Pranjali Srivastava - Building Production-Ready AI Agents ...",
+          "link": "https://in.linkedin.com/in/pranjali-sr25",
+          "source": "LinkedIn · Pranjali Srivastava",
+          "snippet": "Pranjali Srivastava. Building Production-Ready AI Agents & Autonomous Workflows | GenAI • n8n • RAG • LangGraph • MCP | Full-Stack AI Engineer ...",
+          "date": null
+        },
+        {
+          "title": "Pranjali Srivastava - Engineering @ Morgan Stanley",
+          "link": "https://in.linkedin.com/in/pranjali-srivastava-a00309197",
+          "source": "LinkedIn · Pranjali Srivastava",
+          "snippet": "Pranjali Srivastava. Engineering @ Morgan Stanley. Morgan Stanley Dr. A.P.J. Abdul Kalam Technical University. Bengaluru, Karnataka, India.",
+          "date": null
+        },
+        {
+          "title": "Pranjali Srivastava - Intern @Skyhigh Security",
+          "link": "https://in.linkedin.com/in/pranjalisrivastava48",
+          "source": "LinkedIn · Pranjali Srivastava",
+          "snippet": "Pranjali Srivastava · Intern @Skyhigh Security | Full-Stack Java Developer | SIH'24 National Finalist (Smart India Hackathon) | CodeFest India #1 | Spring Boot, ...",
+          "date": null
+        },
+        {
+          "title": "Pranjali Srivastava - Software Engineer III ...",
+          "link": "https://www.linkedin.com/in/pranjali-srivastava-001a7a47",
+          "source": "LinkedIn · Pranjali Srivastava",
+          "snippet": "Pranjali Srivastava. Software Engineer III @ JPMorganChase & Co. JPMorganChase Dr. D Y Patil Vidyapeeth - Centre for Online Learning ...",
+          "date": null
+        }
+      ]
+    },
+    "linkedin_search_result": {
+      "status": "success",
+      "tool": "linkedin_search",
+      "name": "Pranjali Srivastava",
+      "location": "GitHub LinkedIn software developer India",
+      "data": {
+        "message": "Manually check public professional profiles for Pranjali Srivastava in GitHub LinkedIn software developer India. Compare profile roles, company names, dates, and education with the resume."
+      },
+      "verification_steps": [
+        "Search the candidate name on LinkedIn or other public professional sites.",
+        "Check whether the profile photo/name/location match the candidate.",
+        "Compare company names and dates with the resume.",
+        "Look for endorsements, activity, recommendations, or mutual connections.",
+        "Do not rely only on LinkedIn for final verification."
+      ],
+      "note": "LinkedIn data should be handled ethically. Do not scrape private data. Use only public information or official API access where allowed."
+    },
+    "company_verification_result": {
+      "status": "not_run",
+      "tool": "company_verification",
+      "reason": "No specific company name was provided.",
+      "suggestion": "Provide company name in additional info to verify it more directly."
+    }
+  },
+  "generated_at": "2026-06-20T01:59:46.657213"
+}

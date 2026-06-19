@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""
+Batch Processing Example
+Research multiple employees at once
+"""
+
+import json
+import csv
+from datetime import datetime
+from pathlib import Path
+from employee_research_agent import run_research_agent
+
+
+def batch_process_from_csv(csv_file: str) -> dict:
+    """
+    Process employees from CSV file
+    
+    CSV Format:
+    name,location,email
+    John Doe,New York,john@example.com
+    Jane Smith,San Francisco,jane@example.com
+    """
+    
+    results = {}
+    processed_count = 0
+    error_count = 0
+    
+    print(f"\n{'='*70}")
+    print(f"🚀 BATCH PROCESSING FROM CSV")
+    print(f"{'='*70}")
+    print(f"File: {csv_file}\n")
+    
+    try:
+        with open(csv_file, 'r') as f:
+            reader = csv.DictReader(f)
+            
+            for row in reader:
+                name = row.get('name', '').strip()
+                location = row.get('location', '').strip()
+                email = row.get('email', '').strip()
+                
+                if not name:
+                    print(f"⚠️  Skipping empty row")
+                    continue
+                
+                try:
+                    print(f"\n📋 Processing: {name}")
+                    if location:
+                        print(f"   Location: {location}")
+                    if email:
+                        print(f"   Email: {email}")
+                    
+                    # Combine additional info
+                    additional_info = f"{location} {email}".strip()
+                    
+                    # Run research
+                    result = run_research_agent(name, additional_info)
+                    results[name] = result
+                    processed_count += 1
+                    
+                    print(f"   ✅ Complete")
+                    
+                except Exception as e:
+                    print(f"   ❌ Error: {e}")
+                    results[name] = {"status": "error", "error": str(e)}
+                    error_count += 1
+    
+    except FileNotFoundError:
+        print(f"❌ File not found: {csv_file}")
+        return {}
+    
+    # Save results
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    output_file = f"batch_results_{timestamp}.json"
+    
+    with open(output_file, 'w') as f:
+        json.dump(results, f, indent=2)
+    
+    print(f"\n{'='*70}")
+    print(f"✅ BATCH PROCESSING COMPLETE")
+    print(f"{'='*70}")
+    print(f"Total processed: {processed_count}")
+    print(f"Errors: {error_count}")
+    print(f"Results saved to: {output_file}")
+    print(f"{'='*70}\n")
+    
+    return results
+
+
+def batch_process_from_list(employees: list) -> dict:
+    """
+    Process employees from list of dictionaries
+    
+    Example:
+    employees = [
+        {"name": "John Doe", "location": "New York", "email": "john@example.com"},
+        {"name": "Jane Smith", "location": "San Francisco", "email": "jane@example.com"},
+    ]
+    """
+    
+    results = {}
+    processed_count = 0
+    error_count = 0
+    
+    print(f"\n{'='*70}")
+    print(f"🚀 BATCH PROCESSING FROM LIST")
+    print(f"{'='*70}")
+    print(f"Total candidates: {len(employees)}\n")
+    
+    for i, emp in enumerate(employees, 1):
+        name = emp.get('name', '').strip()
+        location = emp.get('location', '').strip()
+        email = emp.get('email', '').strip()
+        
+        if not name:
+            print(f"⚠️  [{i}/{len(employees)}] Skipping - no name")
+            continue
+        
+        try:
+            print(f"\n📋 [{i}/{len(employees)}] {name}")
+            if location:
+                print(f"    Location: {location}")
+            if email:
+                print(f"    Email: {email}")
+            
+            additional_info = f"{location} {email}".strip()
+            result = run_research_agent(name, additional_info)
+            results[name] = result
+            processed_count += 1
+            
+            print(f"    ✅ Complete")
+            
+        except Exception as e:
+            print(f"    ❌ Error: {e}")
+            results[name] = {"status": "error", "error": str(e)}
+            error_count += 1
+    
+    # Save results
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    output_file = f"batch_results_{timestamp}.json"
+    
+    with open(output_file, 'w') as f:
+        json.dump(results, f, indent=2)
+    
+    print(f"\n{'='*70}")
+    print(f"✅ BATCH PROCESSING COMPLETE")
+    print(f"{'='*70}")
+    print(f"Total processed: {processed_count}/{len(employees)}")
+    print(f"Errors: {error_count}")
+    print(f"Results saved to: {output_file}")
+    print(f"{'='*70}\n")
+    
+    return results
+
+
+def generate_csv_template(filename: str = "employees_template.csv"):
+    """Generate a template CSV file"""
+    
+    template = """name,location,email
+John Doe,New York,john.doe@example.com
+Jane Smith,San Francisco,jane.smith@example.com
+Bob Johnson,Chicago,bob.johnson@example.com
+Alice Williams,Boston,alice.williams@example.com
+"""
+    
+    with open(filename, 'w') as f:
+        f.write(template)
+    
+    print(f"✅ Template created: {filename}")
+    print("\nCSV Format:")
+    print("- Column 1: name (required)")
+    print("- Column 2: location (optional)")
+    print("- Column 3: email (optional)")
+    print("\nEdit the file and add your employees, then run batch processing.")
+
+
+def create_summary_report(batch_results: dict) -> str:
+    """Create a summary report from batch results"""
+    
+    total = len(batch_results)
+    completed = sum(1 for r in batch_results.values() if r.get("status") == "completed")
+    errors = total - completed
+    
+    summary = f"""
+BATCH PROCESSING SUMMARY REPORT
+{'='*70}
+
+Generated: {datetime.now().isoformat()}
+
+STATISTICS:
+- Total Candidates Processed: {total}
+- Successfully Completed: {completed}
+- Errors: {errors}
+- Success Rate: {(completed/total*100):.1f}%
+
+RESULTS BY CANDIDATE:
+"""
+    
+    for name, result in batch_results.items():
+        status = result.get("status", "unknown")
+        summary += f"\n- {name}: {status.upper()}"
+        
+        if status == "error":
+            summary += f" - {result.get('error', 'Unknown error')}"
+        elif status == "completed":
+            iterations = result.get("iterations", 0)
+            summary += f" ({iterations} iterations)"
+    
+    summary += f"\n\n{'='*70}\n"
+    
+    return summary
+
+
+# Example usage
+if __name__ == "__main__":
+    import sys
+    
+    print("\n" + "="*70)
+    print("BATCH PROCESSING SCRIPT")
+    print("="*70)
+    
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "generate":
+            # Generate template
+            generate_csv_template()
+        
+        elif sys.argv[1] == "csv":
+            # Process from CSV
+            csv_file = sys.argv[2] if len(sys.argv) > 2 else "employees.csv"
+            results = batch_process_from_csv(csv_file)
+            
+            # Generate summary
+            summary = create_summary_report(results)
+            print(summary)
+            
+            # Save summary
+            with open(f"summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt", 'w') as f:
+                f.write(summary)
+        
+        elif sys.argv[1] == "example":
+            # Process example list
+            example_employees = [
+                {"name": "Sarah Johnson", "location": "Austin, TX", "email": "sarah@example.com"},
+                {"name": "Michael Chen", "location": "Seattle, WA", "email": "michael@example.com"},
+                {"name": "Emma Wilson", "location": "New York, NY", "email": "emma@example.com"},
+            ]
+            results = batch_process_from_list(example_employees)
+            summary = create_summary_report(results)
+            print(summary)
+        
+        else:
+            print("Usage:")
+            print("  python batch_process_example.py generate      - Create CSV template")
+            print("  python batch_process_example.py csv [file]    - Process employees from CSV")
+            print("  python batch_process_example.py example       - Run with example data")
+    
+    else:
+        print("\nUsage:")
+        print("  python batch_process_example.py generate      - Create CSV template")
+        print("  python batch_process_example.py csv [file]    - Process employees from CSV")
+        print("  python batch_process_example.py example       - Run with example data")
+        print("\nExamples:")
+        print("  python batch_process_example.py generate")
+        print("  python batch_process_example.py csv employees.csv")
+        print("  python batch_process_example.py example")

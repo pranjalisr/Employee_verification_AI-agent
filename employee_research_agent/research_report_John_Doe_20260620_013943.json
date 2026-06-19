@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "employee_name": "John Doe",
+  "additional_info": "Bangalore software engineer",
+  "report": "**Employment Research Report**\n\n**Candidate Name:** John Doe  \n**Additional Context:** Bangalore software engineer  \n**Report Generated:** 2026-06-20T01:39:32 UTC  \n\n---\n\n### Research Summary\nThis report is based on public Google Search results from SerpAPI, professional profile verification guidance, and company verification guidance. **No real employment databases, live search APIs, or private records were accessed.** All findings below are preliminary and require manual confirmation.\n\n---\n\n### Public Information Signals\n\n| Source | Status | Key Finding |\n|--------|--------|-------------|\n| **Web Search** | Mock (placeholder only) | No real results retrieved. In production, this would show public mentions of John Doe’s employment history in Bangalore. |\n| **Professional Profile Search (e.g., LinkedIn)** | Mock (guidance only) | No actual profile data was retrieved. The tool suggests manually checking public professional profiles for John Doe in Bangalore. |\n| **Company Verification** | Not run | No company name was provided. Verification of a specific employer could not be attempted. |\n\n**Note:** All public signals are currently unverified due to the use of mock tools.\n\n---\n\n### Employment Verification Status\n- **Verified employment:** None. No data confirms any current or past employer.\n- **Unverified signals:** The candidate’s name and location (“Bangalore software engineer”) are the only identifiers. No company names, job titles, or dates have been confirmed.\n- **Manual check required:** A recruiter must manually search for John Doe on LinkedIn, other professional networks, and public sources to gather any real employment signals.\n\n---\n\n### Gaps / Missing Information\n- No company name(s) provided for direct verification.\n- No job titles, employment dates, or educational background supplied.\n- No real search results were generated (mock tool limitation).\n- No professional profile data was retrieved or analyzed.\n\n---\n\n### Risk Notes\n- **High reliance on mock data:** This report cannot confirm or deny any employment history. Using it alone for hiring decisions would be irresponsible.\n- **Common name risk:** “John Doe” is a generic placeholder name. In a real scenario, a common name increases the chance of misidentification without additional identifiers (e.g., middle name, company, graduation year).\n- **No background check performed:** This report does not replace official background verification, reference checks, or document review.\n\n---\n\n### Recommended Next Steps\n\n1. **Manual profile search:**  \n   - Search for “John Doe Bangalore software engineer” on LinkedIn, GitHub, Stack Overflow, and other public professional platforms.  \n   - Compare profile details (photo, location, company names, dates) with any resume or application materials.\n\n2. **Request specific employer information:**  \n   - Ask the candidate to provide the full names of past employers and job titles.  \n   - Use the company name to attempt direct verification (e.g., contacting HR, checking company alumni lists, or using a real company verification tool).\n\n3. **Conduct reference checks:**  \n   - Contact professional references provided by the candidate.  \n   - Verify dates, roles, and performance.\n\n4. **Use a real background verification service:**  \n   - Engage a third-party background check provider that can access official employment records (with candidate consent).\n\n5. **Re-run research with real tools:**  \n   - If available, re-run this search using a live web search API and a compliant professional profile search tool.\n\n---\n\n### Final Recruiter-Friendly Summary\n\n**John Doe** is a candidate described as a Bangalore software engineer. **No employment history has been verified in this report** because the research tools used are mock/placeholder versions. All findings are unverified and require manual follow-up.  \n\n**Action needed:** Manually check public professional profiles (e.g., LinkedIn), ask the candidate for specific company names and dates, and conduct proper reference or background checks before making any hiring decision. Do not rely on this report as final verification.",
+  "raw_gathered_data": {
+    "employee_name": "John Doe",
+    "additional_info": "Bangalore software engineer",
+    "web_search_result": {
+      "status": "success",
+      "tool": "web_search",
+      "query": "John Doe employment history Bangalore software engineer",
+      "results": [
+        {
+          "title": "Search results placeholder for: John Doe employment history Bangalore software engineer",
+          "source": "mock_public_search",
+          "snippet": "This is a placeholder. In production, this would contain real public web search results from a search API."
+        }
+      ],
+      "note": "This tool is currently mocked. It does not verify real employment history. Use official HR records, reference checks, and background verification for real hiring decisions."
+    },
+    "linkedin_search_result": {
+      "status": "success",
+      "tool": "linkedin_search",
+      "name": "John Doe",
+      "location": "Bangalore software engineer",
+      "data": {
+        "message": "Manually check public professional profiles for John Doe in Bangalore software engineer. Compare profile roles, company names, dates, and education with the resume."
+      },
+      "verification_steps": [
+        "Search the candidate name on LinkedIn or other public professional sites.",
+        "Check whether the profile photo/name/location match the candidate.",
+        "Compare company names and dates with the resume.",
+        "Look for endorsements, activity, recommendations, or mutual connections.",
+        "Do not rely only on LinkedIn for final verification."
+      ],
+      "note": "LinkedIn data should be handled ethically. Do not scrape private data. Use only public information or official API access where allowed."
+    },
+    "company_verification_result": {
+      "status": "not_run",
+      "tool": "company_verification",
+      "reason": "No specific company name was provided.",
+      "suggestion": "Provide company name in additional info to verify it more directly."
+    }
+  },
+  "generated_at": "2026-06-20T01:39:43.970975"
+}

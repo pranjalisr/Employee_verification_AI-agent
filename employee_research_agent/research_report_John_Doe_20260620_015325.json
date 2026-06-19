@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "employee_name": "John Doe",
+  "additional_info": "Bangalore software engineer",
+  "report": "**Employment Research Report**\n\n**Candidate Name:** John Doe  \n**Additional Context Provided:** Bangalore software engineer  \n**Report Generated:** 2026-06-20\n\n---\n\n### Research Summary\nThis report is based on mock public web search, mock professional profile search, and mock company verification guidance. No real search APIs, private databases, or employment records were accessed. All findings below are preliminary and require manual verification.\n\n---\n\n### Public Information Signals\n\n| Source | Finding | Status |\n|--------|---------|--------|\n| Web search (Google) | A LinkedIn profile titled \"John Doe - Procrastination Expert\" was found, location India. The title does not match \"software engineer.\" | **Unverified / Mismatch** |\n| Web search (Google) | Several unrelated profiles (Divya K, ARJUN T MOHAN, Jhon Doe) appeared. No clear match for a Bangalore software engineer named John Doe. | **No direct match** |\n| LinkedIn search (mock) | No specific profile data retrieved. Guidance suggests manually checking public LinkedIn profiles for name, location, and role match. | **Manual check required** |\n| Company verification | Not run – no company name was provided. | **Not applicable** |\n\n**Key Observation:** The only LinkedIn result with the name \"John Doe\" lists a title of \"Procrastination Expert,\" which does not align with the candidate's stated role. This may be a different person or an outdated/inaccurate profile.\n\n---\n\n### Employment Verification Status\n- **Verified employment history:** None. No employer names, dates, or roles were confirmed from the gathered data.\n- **Unverified signals:** The candidate’s name and location (Bangalore) appear in search results, but no credible professional profile matching \"software engineer\" was found.\n- **Manual check required:** A recruiter must manually search for John Doe on LinkedIn, GitHub, or other professional platforms to confirm identity and employment history.\n\n---\n\n### Gaps / Missing Information\n- No specific company name was provided for verification.\n- No GitHub, personal website, or portfolio links were found in the search results.\n- No employment dates, job titles, or educational background were retrieved.\n- The mock search tool did not return any profile clearly matching \"John Doe, Bangalore software engineer.\"\n\n---\n\n### Risk Notes\n- **Identity ambiguity:** The name \"John Doe\" is common, and the only LinkedIn result found does not match the expected role.\n- **No verifiable professional footprint:** Lack of a clear, matching LinkedIn or GitHub profile may indicate the candidate uses a different name, has limited online presence, or the provided information is incomplete.\n- **Mock data limitation:** This report is generated using simulated search tools. Real-world verification will require live searches and official documentation.\n\n---\n\n### Recommended Next Steps\n1. **Manual LinkedIn search:** Search for \"John Doe Bangalore software engineer\" on LinkedIn. Compare profile photo, location, and role with the candidate’s resume.\n2. **Request company name:** Ask the candidate for current and past employer names to enable direct company verification.\n3. **Check GitHub/portfolio:** Search GitHub for \"John Doe\" with location Bangalore or relevant tech stack keywords.\n4. **Request official documents:** Obtain offer letters, pay stubs, or employment certificates for verification.\n5. **Use a real employment verification service** (e.g., background check provider) for confirmed employment history.\n\n---\n\n### Final Recruiter-Friendly Summary\nThe search for John Doe, a Bangalore software engineer, did not yield a clear, verifiable professional profile. The only LinkedIn result under this name lists a different role (\"Procrastination Expert\"), and no other matching profiles were found. Employment history cannot be confirmed from the current data. To proceed, please manually verify the candidate’s identity on LinkedIn, request employer names, and consider using a formal background check service. This report is based on mock tools and should be treated as a preliminary screening only.",
+  "raw_gathered_data": {
+    "employee_name": "John Doe",
+    "additional_info": "Bangalore software engineer",
+    "web_search_result": {
+      "status": "success",
+      "tool": "serpapi_google_search",
+      "query": "\"John Doe\" Bangalore software engineer LinkedIn GitHub company employment",
+      "results_count": 5,
+      "results": [
+        {
+          "title": "John Doe - Procrastination Expert",
+          "link": "https://in.linkedin.com/in/ritikagarw?trk=public_profile_samename-profile",
+          "source": "LinkedIn · John Doe",
+          "snippet": "Procrastination Expert · Location: India · 500+ connections on LinkedIn. View John Doe's profile on LinkedIn, a professional community of 1 billion members.",
+          "date": null
+        },
+        {
+          "title": "Divya K - Software Engineer l Frontend Engineer",
+          "link": "https://in.linkedin.com/in/divya-k-30ba661b3",
+          "source": "LinkedIn · Divya K",
+          "snippet": "An individual with strong experience in software programs, Bengaluru, Karnataka, India via GitHub for version control, code reviews, and continuous integration ...",
+          "date": null
+        },
+        {
+          "title": "Jhon Doe - Full Stack Developer Profile | PDF",
+          "link": "https://www.scribd.com/document/876372941/Jhon-Doe-Resume-20",
+          "source": "Scribd",
+          "snippet": "John Doe is well-suited for roles in cloud architecture design due to his AWS Certified Solutions Architect - Associate and Google Cloud Certified Professional ...",
+          "date": null
+        },
+        {
+          "title": "ARJUN T MOHAN - Software Development Engineer in Test",
+          "link": "https://in.linkedin.com/in/arjun-t-mohan-01a9211a7",
+          "source": "LinkedIn · ARJUN T MOHAN",
+          "snippet": "I am an Associate Automation Engineer at HeadSpin, My core competencies include test planning, software testing, Git and GitHub Graphic Learning Git and GitHub ...",
+          "date": null
+        },
+        {
+          "title": "Steps here . . Step 1: Search for job openings on the ...",
+          "link": "https://www.instagram.com/reel/DOKrs3Uj-b0/",
+          "source": "Instagram · kaabil.engineer",
+          "snippet": "[ Software engineering, developer, ai engineer, coding jobs, software engineer job, naukri] ... John Doe Easy to Use Export to PDF Version History ...",
+          "date": null
+        }
+      ]
+    },
+    "linkedin_search_result": {
+      "status": "success",
+      "tool": "linkedin_search",
+      "name": "John Doe",
+      "location": "Bangalore software engineer",
+      "data": {
+        "message": "Manually check public professional profiles for John Doe in Bangalore software engineer. Compare profile roles, company names, dates, and education with the resume."
+      },
+      "verification_steps": [
+        "Search the candidate name on LinkedIn or other public professional sites.",
+        "Check whether the profile photo/name/location match the candidate.",
+        "Compare company names and dates with the resume.",
+        "Look for endorsements, activity, recommendations, or mutual connections.",
+        "Do not rely only on LinkedIn for final verification."
+      ],
+      "note": "LinkedIn data should be handled ethically. Do not scrape private data. Use only public information or official API access where allowed."
+    },
+    "company_verification_result": {
+      "status": "not_run",
+      "tool": "company_verification",
+      "reason": "No specific company name was provided.",
+      "suggestion": "Provide company name in additional info to verify it more directly."
+    }
+  },
+  "generated_at": "2026-06-20T01:53:25.939555"
+}

@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""
+Employee Work History Research Agent - DeepSeek Version
+Uses DeepSeek API instead of Anthropic
+"""
+
+import os
+import json
+import sys
+from datetime import datetime
+from typing import Optional
+import requests
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Initialize DeepSeek client
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+DEEPSEEK_API_URL = "https://api.deepseek.com/v1"
+DEEPSEEK_MODEL = "deepseek-chat"
+
+if not DEEPSEEK_API_KEY:
+    print("❌ Error: DEEPSEEK_API_KEY not found in .env file")
+    sys.exit(1)
+
+# Define tools for the agent
+TOOLS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": "Search the web for information about a person's work history, company employment records, or professional background",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Search query to find employment information"
+                    }
+                },
+                "required": ["query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "linkedin_search",
+            "description": "Search for LinkedIn profile information about a person (uses public data only)",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Full name of the person"
+                    },
+                    "location": {
+                        "type": "string",
+                        "description": "Location/city of the person (optional)"
+                    }
+                },
+                "required": ["name"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "company_verification",
+            "description": "Verify company details and employment records",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "company_name": {
+                        "type": "string",
+                        "description": "Name of the company to verify"
+                    },
+                    "person_name": {
+                        "type": "string",
+                        "description": "Name of the person who worked there"
+                    }
+                },
+                "required": ["company_name"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "compile_report",
+            "description": "Compile all gathered information into a structured employment report",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "data": {
+                        "type": "object",
+                        "description": "All gathered employment data"
+                    }
+                },
+                "required": ["data"]
+            }
+        }
+    }
+]
+
+
+def web_search_tool(query: str) -> dict:
+    """Mock web search"""
+    return {
+        "status": "success",
+        "query": query,
+        "results": [{"title": f"Results for: {query}", "snippet": "Public records found"}],
+        "note": "Use real search API (SerpAPI, Google) for actual results"
+    }
+
+
+def linkedin_search_tool(name: str, location: Optional[str] = None) -> dict:
+    """Mock LinkedIn search"""
+    return {
+        "status": "success",
+        "name": name,
+        "location": location,
+        "message": f"Check {name}'s LinkedIn profile for employment history"
+    }
+
+
+def company_verification_tool(company_name: str, person_name: Optional[str] = None) -> dict:
+    """Verify company"""
+    return {
+        "status": "success",
+        "company": company_name,
+        "verified": True,
+        "sources": ["Company website", "Business registries", "News archives"]
+    }
+
+
+def compile_report(data: dict) -> dict:
+    """Compile report"""
+    return {
+        "generated_at": datetime.now().isoformat(),
+        "summary": data,
+        "employment_history": data.get("employment_history", []),
+        "notes": "Verify with official background checks"
+    }
+
+
+def process_tool_call(tool_name: str, tool_input: dict) -> str:
+    """Process tool calls from DeepSeek"""
+    try:
+        if tool_name == "web_search":
+            result = web_search_tool(tool_input["query"])
+        elif tool_name == "linkedin_search":
+            result = linkedin_search_tool(tool_input["name"], tool_input.get("location"))
+        elif tool_name == "company_verification":
+            result = company_verification_tool(tool_input["company_name"], tool_input.get("person_name"))
+        elif tool_name == "compile_report":
+            result = compile_report(tool_input["data"])
+        else:
+            result = {"error": f"Unknown tool: {tool_name}"}
+        return json.dumps(result)
+    except Exception as e:
+        return json.dumps({"error": str(e)})
+
+
+def call_deepseek_api(messages: list) -> dict:
+    """Call DeepSeek API with tool support"""
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {DEEPSEEK_API_KEY}"
+    }
+    
+    payload = {
+        "model": DEEPSEEK_MODEL,
+        "messages": messages,
+        "tools": TOOLS,
+        "tool_choice": "auto",
+        "max_tokens": 4096,
+        "temperature": 0.7
+    }
+    
+    response = requests.post(
+        f"{DEEPSEEK_API_URL}/chat/completions",
+        headers=headers,
+        json=payload,
+        timeout=30
+    )
+    
+    if response.status_code != 200:
+        raise Exception(f"DeepSeek API error: {response.status_code} - {response.text}")
+    
+    return response.json()
+
+
+def run_research_agent(employee_name: str, additional_info: str = "") -> dict:
+    """Run the employment research agent using DeepSeek API"""
+    
+    conversation_history = []
+    
+    initial_prompt = f"""You are an employment verification specialist.
+Research the employment history of:
+- Name: {employee_name}
+- Additional Info: {additional_info if additional_info else "None provided"}
+
+Use available tools to:
+1. Search for employment history and public records
+2. Verify LinkedIn profile and positions
+3. Cross-reference companies and dates
+4. Compile all findings into a report
+
+Use only publicly available information. Be thorough and ethical."""
+
+    conversation_history.append({"role": "user", "content": initial_prompt})
+    
+    print(f"\n{'='*60}")
+    print(f"🔍 Employee Research Agent - DeepSeek API")
+    print(f"{'='*60}")
+    print(f"Target: {employee_name}")
+    if additional_info:
+        print(f"Additional Info: {additional_info}")
+    print(f"Model: {DEEPSEEK_MODEL}")
+    print(f"{'='*60}\n")
+    
+    iteration = 0
+    max_iterations = 10
+    final_report = None
+    
+    while iteration < max_iterations:
+        iteration += 1
+        print(f"\n[Iteration {iteration}]")
+        
+        try:
+            # Call DeepSeek API
+            response = call_deepseek_api(conversation_history)
+            message = response["choices"][0]["message"]
+            
+            # Add assistant response to history
+            conversation_history.append({
+                "role": "assistant",
+                "content": message.get("content", ""),
+                "tool_calls": message.get("tool_calls", [])
+            })
+            
+            # Check for tool calls
+            tool_calls = message.get("tool_calls", [])
+            
+            if not tool_calls:
+                print(f"\nAgent Final Response:")
+                print(message.get("content", ""))
+                final_report = {
+                    "status": "completed",
+                    "report": message.get("content", ""),
+                    "iterations": iteration
+                }
+                break
+            
+            # Process tool calls
+            tool_results = []
+            for tool_call in tool_calls:
+                tool_name = tool_call["function"]["name"]
+                tool_input = json.loads(tool_call["function"]["arguments"])
+                tool_id = tool_call["id"]
+                
+                print(f"  → Using tool: {tool_name}")
+                tool_result = process_tool_call(tool_name, tool_input)
+                
+                tool_results.append({
+                    "role": "tool",
+                    "content": tool_result,
+                    "tool_call_id": tool_id
+                })
+            
+            conversation_history.extend(tool_results)
+        
+        except Exception as e:
+            print(f"❌ Error: {e}")
+            final_report = {
+                "status": "error",
+                "iterations": iteration,
+                "error": str(e)
+            }
+            break
+    
+    if not final_report:
+        final_report = {
+            "status": "max_iterations_reached",
+            "iterations": iteration
+        }
+    
+    return final_report
+
+
+def main():
+    """Main entry point"""
+    print("\n" + "="*60)
+    print("EMPLOYEE RESEARCH AGENT - DEEPSEEK VERSION")
+    print("="*60)
+    
+    if len(sys.argv) > 1:
+        employee_name = sys.argv[1]
+        additional_info = " ".join(sys.argv[2:]) if len(sys.argv) > 2 else ""
+    else:
+        employee_name = input("\nEnter employee name: ").strip()
+        additional_info = input("Additional info [optional]: ").strip()
+    
+    if not employee_name:
+        print("❌ Error: Employee name is required")
+        sys.exit(1)
+    
+    result = run_research_agent(employee_name, additional_info)
+    
+    report_filename = f"research_report_deepseek_{employee_name.replace(' ', '_')}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    with open(report_filename, 'w') as f:
+        json.dump(result, f, indent=2)
+    
+    print(f"\n{'='*60}")
+    print(f"✅ Report saved to: {report_filename}")
+    print(f"{'='*60}\n")
+    
+    return result
+
+
+if __name__ == "__main__":
+    main()
