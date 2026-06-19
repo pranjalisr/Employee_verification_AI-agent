@@ -457,7 +457,7 @@ timeout=600  # 10 minutes
 # Create CSV
 cat > candidates.csv << EOF
 name,location,company
-Pranjali Srivastava,Prayagraj,Morgan Stanley
+Pranjali Srivastava,Bangalore,Remote
 John Doe,New York,Google
 Jane Smith,San Francisco,Apple
 EOF
